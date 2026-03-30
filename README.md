@@ -20,8 +20,8 @@ An interactive system that exposes where and how a language model becomes unreli
 ```
 +-------------------+        POST /generate        +-------------------+
 |                   | ---------------------------> |                   |
-|   React Frontend  |                              |  FastAPI Backend   |
-|   (Vite + Tailwind|                              |                   |
+|   React Frontend  |                              |  FastAPI Backend  |
+|  (Vite + Tailwind |                              |                   |
 |    + Recharts)    | <--------------------------- |  GPT-2 via HF     |
 |                   |   { tokens, confidence,      |  Transformers     |
 +-------------------+     probabilities, alts }    +-------------------+
