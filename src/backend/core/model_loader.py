@@ -5,10 +5,12 @@ Purpose: Load and cache the HuggingFace model and tokenizer as singletons.
 """
 
 import logging
+import threading
 
 _model = None
 _tokenizer = None
 _demo_mode = False
+_lock = threading.Lock()
 
 MODEL_NAME = "openai-community/gpt2"
 
@@ -37,26 +39,31 @@ def load_model():
     if _model is not None and _tokenizer is not None:
         return _model, _tokenizer
 
-    try:
-        import torch
-        from transformers import AutoModelForCausalLM, AutoTokenizer
+    with _lock:
+        # Double-check after acquiring lock
+        if _model is not None and _tokenizer is not None:
+            return _model, _tokenizer
 
-        device = get_device()
+        try:
+            import torch
+            from transformers import AutoModelForCausalLM, AutoTokenizer
 
-        _tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-        _tokenizer.pad_token = _tokenizer.eos_token
+            device = get_device()
 
-        _model = AutoModelForCausalLM.from_pretrained(MODEL_NAME)
-        _model.eval()
-        _model.to(device)
+            _tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
+            _tokenizer.pad_token = _tokenizer.eos_token
 
-        logger.info("Model loaded successfully: %s", MODEL_NAME)
-        return _model, _tokenizer
+            _model = AutoModelForCausalLM.from_pretrained(MODEL_NAME)
+            _model.eval()
+            _model.to(device)
 
-    except Exception as e:
-        logger.warning("Could not load model, activating demo mode: %s", e)
-        _demo_mode = True
-        return None, None
+            logger.info("Model loaded successfully: %s", MODEL_NAME)
+            return _model, _tokenizer
+
+        except Exception as e:
+            logger.warning("Could not load model, activating demo mode: %s", e)
+            _demo_mode = True
+            return None, None
 
 
 def get_model():

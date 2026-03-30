@@ -7,8 +7,6 @@ Purpose: Provide realistic mock generation data when the model is unavailable.
 import math
 import random
 
-from .confidence import classify_confidence
-
 # Pre-built sequences with hand-tuned probabilities to demonstrate
 # high-confidence, medium-confidence, and low-confidence (hallucinated) regions.
 DEMO_SEQUENCES = {

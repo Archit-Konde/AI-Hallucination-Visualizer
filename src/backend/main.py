@@ -37,10 +37,10 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "https://*.hf.space",
+        "https://architechs-ai-hallucination-visualizer.hf.space",
     ],
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
 )
 
 app.include_router(router)
@@ -57,8 +57,8 @@ if STATIC_DIR.is_dir():
 
     @app.get("/{path:path}")
     async def serve_spa(path: str):
-        # Serve actual files if they exist, otherwise fall back to index.html
-        file_path = STATIC_DIR / path
-        if file_path.is_file():
+        # Resolve and validate the path stays within STATIC_DIR
+        file_path = (STATIC_DIR / path).resolve()
+        if file_path.is_file() and str(file_path).startswith(str(STATIC_DIR.resolve())):
             return FileResponse(str(file_path))
         return FileResponse(str(STATIC_DIR / "index.html"))

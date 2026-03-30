@@ -3,9 +3,10 @@ File: routes.py
 Purpose: Define FastAPI route handlers for the generation API.
 """
 
+import logging
 import time
 
-from fastapi import APIRouter
+from fastapi import APIRouter, HTTPException
 
 from ..core.confidence import classify_confidence, compute_avg_confidence
 from ..core.demo import generate_demo_tokens
@@ -20,6 +21,8 @@ from ..schemas.response import (
     TokenData,
 )
 
+logger = logging.getLogger(__name__)
+
 router = APIRouter()
 
 
@@ -33,14 +36,18 @@ def health_check():
 def generate(request: GenerateRequest):
     start = time.perf_counter()
 
-    if is_demo_mode():
-        raw_tokens = generate_demo_tokens(request.prompt, request.max_tokens)
-    else:
-        model, tokenizer = get_model()
-        outputs = generate_with_scores(
-            request.prompt, request.max_tokens, request.temperature
-        )
-        raw_tokens = extract_token_probabilities(model, tokenizer, outputs)
+    try:
+        if is_demo_mode():
+            raw_tokens = generate_demo_tokens(request.prompt, request.max_tokens)
+        else:
+            model, tokenizer = get_model()
+            outputs = generate_with_scores(
+                request.prompt, request.max_tokens, request.temperature
+            )
+            raw_tokens = extract_token_probabilities(model, tokenizer, outputs)
+    except Exception as e:
+        logger.error("Generation failed: %s", e, exc_info=True)
+        raise HTTPException(status_code=500, detail="Generation failed")
 
     elapsed_ms = (time.perf_counter() - start) * 1000
 
