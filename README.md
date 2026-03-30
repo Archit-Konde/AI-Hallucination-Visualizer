@@ -1,3 +1,15 @@
+---
+title: AI Hallucination Visualizer
+emoji: "\U0001F50D"
+colorFrom: blue
+colorTo: red
+sdk: docker
+app_port: 7860
+pinned: true
+license: mit
+short_description: Mapping uncertainty in language model outputs
+---
+
 # AI Hallucination Visualizer
 
 Mapping Uncertainty in Language Models
