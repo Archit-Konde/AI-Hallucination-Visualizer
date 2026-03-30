@@ -14,7 +14,7 @@ jobs:
       - name: Push to HuggingFace Space
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_SPACE: ${{ vars.HF_SPACE_ID || 'Archit-Konde/ai-hallucination-visualizer' }}
+          HF_SPACE: ${{ vars.HF_SPACE_ID || 'architechs/ai-hallucination-visualizer' }}
         run: |
           git lfs install
           git remote add hf https://huggingface.co/spaces/${HF_SPACE} || true
