@@ -114,8 +114,8 @@ function ErrorBanner({ message }) {
 
 function MetadataBar({ metadata }) {
   return (
-    <div className="flex items-center gap-4 text-xs text-gray-400 pt-2
-                    border-t border-gray-100">
+    <div className="flex items-center gap-4 text-xs text-gray-600 pt-2
+                    border-t border-gray-200">
       <span>Model: {metadata.model_name}</span>
       <span>Tokens: {metadata.total_tokens}</span>
       <span>Avg confidence: {(metadata.avg_confidence * 100).toFixed(1)}%</span>
