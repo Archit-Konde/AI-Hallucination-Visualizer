@@ -4,6 +4,7 @@
  */
 
 import { useState } from "react";
+import InfoTooltip from "./InfoTooltip.jsx";
 
 const PLACEHOLDER = "Enter a prompt, e.g. 'The capital of France is'";
 
@@ -38,6 +39,7 @@ export default function PromptInput({
       <div className="flex items-center gap-4 flex-wrap">
         <label className="flex items-center gap-1.5 text-sm text-gray-600">
           Max tokens
+          <InfoTooltip text="The maximum number of tokens (roughly words or word-pieces) the model will generate. More tokens means longer output but takes more time." />
           <input
             type="number"
             value={maxTokens}
@@ -50,6 +52,7 @@ export default function PromptInput({
 
         <label className="flex items-center gap-1.5 text-sm text-gray-600">
           Temperature
+          <InfoTooltip text="Controls randomness in generation. Low values (0.1-0.5) make the model stick with its top choices. High values (1.0-2.0) spread probability across more tokens, making output more creative but less coherent." />
           <input
             type="range"
             value={temperature}

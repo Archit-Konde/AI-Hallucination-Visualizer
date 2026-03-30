@@ -9,6 +9,8 @@ import PromptInput from "../components/PromptInput.jsx";
 import TokenViewer from "../components/TokenViewer.jsx";
 import ConfidenceChart from "../components/ConfidenceChart.jsx";
 import ComparisonView from "../components/ComparisonView.jsx";
+import HowItWorks from "../components/HowItWorks.jsx";
+import ResultsExplainer from "../components/ResultsExplainer.jsx";
 import { generateTokens } from "../utils/api.js";
 
 export default function App() {
@@ -52,6 +54,8 @@ export default function App() {
           </p>
         </header>
 
+        <HowItWorks />
+
         <section className="mb-6">
           <PromptInput
             onSubmit={(prompt, maxTokens, temp) =>
@@ -87,6 +91,7 @@ export default function App() {
         ) : (
           result1 && (
             <div className="space-y-6">
+              <ResultsExplainer />
               <TokenViewer tokens={result1.tokens} />
               <ConfidenceChart tokens={result1.tokens} />
               <MetadataBar metadata={result1.metadata} />
