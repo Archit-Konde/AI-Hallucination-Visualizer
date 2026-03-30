@@ -1,5 +1,5 @@
 # Stage 1: Build the React frontend
-FROM node:18-slim AS frontend-build
+FROM node:22-slim AS frontend-build
 
 COPY src/frontend/package.json src/frontend/package-lock.json /app/frontend/
 WORKDIR /app/frontend
